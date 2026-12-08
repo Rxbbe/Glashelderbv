@@ -53,11 +53,11 @@
   --blue:#1a4fa0;--glass:#d7e6f5;--glass2:#b9d2ee;--green:#4a9a2e;--green-d:#3a7d22;
   --hair:rgba(15,30,51,.16);--grid:rgba(26,79,160,.06);
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --pad:max(4vw,18px)}
+  --pad:max(4vw,18px,calc((100vw - 1440px) / 2))}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Montserrat",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--sheet);color:var(--ink);font:16px/1.65 "Montserrat",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 img{max-width:100%;display:block}
 h1,h2,h3{margin:0;text-wrap:balance}
@@ -66,7 +66,7 @@ p{text-wrap:pretty}
 .todo{background:#fff1b8;color:#5c4400;padding:0 4px;font-weight:600;font-family:var(--mono);font-size:.85em}
 
 /* het tekenblad */
-.sheet{max-width:1320px;margin:0 auto;background:var(--sheet);border-inline:1px solid var(--hair);
+.sheet{background:var(--sheet);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
   background-size:24px 24px;background-position:-1px -1px}
 
@@ -173,7 +173,7 @@ h1 .mm{display:block;color:var(--blue)}
 .values dl{margin:0;display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--hair)}
 .values dt,.values dd{margin:0;padding:12px 0;border-bottom:1px solid var(--hair)}
 .values dt{font-size:14px;color:var(--ink2);padding-right:16px}
-.values dd{text-align:right;font:600 20px var(--mono);font-variant-numeric:tabular-nums}
+.values dd{text-align:right;font:600 17px var(--mono);font-variant-numeric:tabular-nums}
 .values dd small{font-size:12px;color:var(--mute);font-weight:500}
 .meter{margin-top:22px}
 .meter .bar{height:10px;background:repeating-linear-gradient(90deg,var(--hair) 0 1px,transparent 1px 10%);border:1px solid var(--ink);position:relative}
@@ -313,20 +313,19 @@ form .fsub .btn{flex:none}
   </div>
 
   <figure class="drawing" style="margin:0">
-    <svg class="draw" viewBox="0 0 620 580" role="img" aria-label="Technische tekening van een tuindeur met zijlicht, 2410 bij 2210 millimeter">
+    <svg class="draw" viewBox="0 0 620 580" role="img" aria-label="Technische tekening van een tuindeur met zijlicht">
       <!-- maatlijn boven -->
       <path class="dim" pathLength="1" d="M60 26H542M60 16V40M542 16V40M54 32l12-12M536 32l12-12"/>
-      <text class="dimt" x="301" y="16" text-anchor="middle">2410</text>
+      <text class="dimt" x="301" y="16" text-anchor="middle">breedte op maat</text>
       <!-- maatlijn rechts -->
       <path class="dim" pathLength="1" d="M580 50V492M570 50H594M570 492H594M574 56l12-12M574 498l12-12"/>
-      <text class="dimt" x="600" y="275" text-anchor="middle" transform="rotate(90 600 275)">2210</text>
+      <text class="dimt" x="600" y="275" text-anchor="middle" transform="rotate(90 600 275)">hoogte op maat</text>
       <!-- maatketen onder -->
       <path class="dim" pathLength="1" d="M60 524H542M60 512V536M450 512V536M542 512V536M54 530l12-12M444 530l12-12M536 530l12-12"/>
-      <text class="dimt" x="255" y="550" text-anchor="middle">1950</text>
-      <text class="dimt" x="496" y="550" text-anchor="middle">460</text>
+      <text class="dimt" x="255" y="550" text-anchor="middle">deur</text>
+      <text class="dimt" x="496" y="550" text-anchor="middle">zijlicht</text>
       <!-- maatketen links: paneel -->
       <path class="dim" pathLength="1" d="M28 372V492M18 372H40M18 492H40M22 378l12-12M22 498l12-12"/>
-      <text class="dimt" x="18" y="432" text-anchor="middle" transform="rotate(-90 18 432)">600</text>
 
       <!-- buitenkader -->
       <rect class="ln" pathLength="1" x="60" y="50" width="482" height="442"/>
@@ -342,7 +341,7 @@ form .fsub .btn{flex:none}
         <rect class="ln thin" pathLength="1" x="87" y="77" width="150" height="388"/>
         <path class="ln thin" pathLength="1" d="M87 358H237M87 372H237"/>
         <path class="open" pathLength="1" d="M87 77L237 271L87 465"/>
-        <text class="lbl" x="162" y="218" text-anchor="middle">1.02</text>
+        <text class="lbl" x="162" y="218" text-anchor="middle">draai</text>
         <text class="lbl" x="162" y="424" text-anchor="middle">paneel</text>
       </g>
       <!-- vleugel 1.04 -->
@@ -353,7 +352,7 @@ form .fsub .btn{flex:none}
         <rect class="ln thin" pathLength="1" x="265" y="77" width="150" height="388"/>
         <path class="ln thin" pathLength="1" d="M265 358H415M265 372H415"/>
         <path class="open" pathLength="1" d="M415 77L265 271L415 465"/>
-        <text class="lbl" x="340" y="218" text-anchor="middle">1.04</text>
+        <text class="lbl" x="340" y="218" text-anchor="middle">draai</text>
         <text class="lbl" x="340" y="424" text-anchor="middle">paneel</text>
         <!-- greep -->
         <path class="ln" pathLength="1" d="M252 262V296"/>
@@ -362,13 +361,12 @@ form .fsub .btn{flex:none}
       <g class="sash">
         <rect class="gl" x="462" y="71" width="59" height="400"/>
         <rect class="ln thin" pathLength="1" x="462" y="71" width="59" height="400"/>
-        <text class="lbl" x="491" y="250" text-anchor="middle">2.01</text>
-        <text class="fix" x="491" y="455" text-anchor="middle">FIX</text>
-      </g>
+        <text class="lbl" x="491" y="250" text-anchor="middle">vast</text>
+              </g>
       <!-- maaiveld -->
       <path class="ln thin" pathLength="1" d="M20 492H600"/>
     </svg>
-    <figcaption><span><b>POS. 005</b> · tuindeur met zijlicht</span><span>maten in mm · binnenzicht</span></figcaption>
+    <figcaption><span><b>Tuindeur</b> met zijlicht</span><span>getekend op maat · binnenzicht</span></figcaption>
   </figure>
 </section>
 
@@ -380,11 +378,11 @@ form .fsub .btn{flex:none}
     <p class="lead">We nemen het hele traject op ons: de oude ramen eruit, de nieuwe erin, en een nette afwerking.</p>
     <div class="staat">
       <article class="el">
-        <div class="code"><b>E-01</b><span>906 × 1705</span></div>
+        <div class="code"><b>E-01</b><span>raam</span></div>
         <svg viewBox="0 0 70 120" aria-hidden="true"><rect class="gl" x="8" y="8" width="54" height="104"/><rect class="ln" x="2" y="2" width="66" height="116"/><rect class="ln thin" x="8" y="8" width="54" height="104"/><path class="open" d="M8 8L62 60L8 112"/></svg>
         <h3>Kunststof ramen</h3>
-        <p>Sterke profielen van Aluplast (Ideal 7000), in wit of met houtstructuur, met dubbel of driedubbel glas.</p>
-        <div class="spec">Aluplast Ideal 7000 · 120 mm diep</div>
+        <p>Sterke kunststof profielen, in wit of met houtstructuur, met dubbel of driedubbel glas.</p>
+        <div class="spec">wit · houtstructuur · op maat</div>
       </article>
       <article class="el">
         <div class="code"><b>E-02</b><span>deur</span></div>
@@ -413,15 +411,15 @@ form .fsub .btn{flex:none}
 
 <!-- GLAS -->
 <section id="glas">
-  <div class="pos"><b>POS. 02</b><span>Beglazing</span><i>doorsnede · schaal 6:1</i></div>
+  <div class="pos"><b>POS. 02</b><span>Beglazing</span><i>doorsnede</i></div>
   <div class="in rv">
     <h2>Dubbel of <em>driedubbel</em> glas?</h2>
     <p class="lead">Beide zijn een grote stap vooruit tegenover oude ramen. Driedubbel glas isoleert nog beter en dempt meer geluid. Bekijk het verschil in de doorsnede.</p>
 
     <div class="glas">
       <div class="switch" role="group" aria-label="Kies beglazing">
-        <button type="button" data-g="2" aria-pressed="true">Dubbel glas <span>24 mm</span></button>
-        <button type="button" data-g="3" aria-pressed="false">Driedubbel glas <span>36 mm</span></button>
+        <button type="button" data-g="2" aria-pressed="true">Dubbel glas <span>2 glasbladen</span></button>
+        <button type="button" data-g="3" aria-pressed="false">Driedubbel glas <span>3 glasbladen</span></button>
       </div>
       <div class="section-view">
         <svg viewBox="0 0 300 330" role="img" aria-label="Doorsnede van de glasopbouw">
@@ -437,7 +435,7 @@ form .fsub .btn{flex:none}
             <rect class="pane" x="198" y="30" width="24" height="240"/>
             <rect class="sp" x="102" y="262" width="96" height="10"/><rect class="sp" x="102" y="28" width="96" height="10"/>
             <path class="dim" d="M78 292H222M78 284V300M102 284V300M198 284V300M222 284V300"/>
-            <text class="dimt" x="90" y="316" text-anchor="middle">4</text><text class="dimt" x="150" y="316" text-anchor="middle">16 Ar</text><text class="dimt" x="210" y="316" text-anchor="middle">4</text>
+            <text class="dimt" x="150" y="316" text-anchor="middle">1 spouw met edelgas</text>
           </g>
           <g class="build" data-b="3" style="opacity:0">
             <!-- 4|12|4|12|4 = 24|72|24|72|24 = 216, start x=42 -->
@@ -449,25 +447,25 @@ form .fsub .btn{flex:none}
             <rect class="sp" x="66" y="262" width="72" height="10"/><rect class="sp" x="66" y="28" width="72" height="10"/>
             <rect class="sp" x="162" y="262" width="72" height="10"/><rect class="sp" x="162" y="28" width="72" height="10"/>
             <path class="dim" d="M42 292H258M42 284V300M66 284V300M138 284V300M162 284V300M234 284V300M258 284V300"/>
-            <text class="dimt" x="54" y="316" text-anchor="middle">4</text><text class="dimt" x="102" y="316" text-anchor="middle">12 Ar</text><text class="dimt" x="150" y="316" text-anchor="middle">4</text><text class="dimt" x="198" y="316" text-anchor="middle">12 Ar</text><text class="dimt" x="246" y="316" text-anchor="middle">4</text>
+            <text class="dimt" x="150" y="316" text-anchor="middle">2 spouwen met edelgas</text>
           </g>
         </svg>
       </div>
       <div class="values" aria-live="polite">
-        <div class="opb" id="opb">4 / 16 Ar / 4 · warme afstandhouder</div>
+        <div class="opb" id="opb">2 glasbladen · edelgas · warme afstandhouder</div>
         <dl>
-          <dt>Glas (Ug)</dt><dd><span id="ug">1,0</span> <small>W/m²K</small></dd>
-          <dt>Raam (Uw)</dt><dd><span id="uw">1,1</span> <small>W/m²K</small></dd>
-          <dt>Lichtdoorlaat</dt><dd><span id="lt">76</span> <small>%</small></dd>
-          <dt>Geluidsdemping (Rw)</dt><dd><span id="rw">33</span> <small>dB</small></dd>
+          <dt>Isolatie</dt><dd id="ug">goed</dd>
+          <dt>Geluidsdemping</dt><dd id="uw">goed</dd>
+          <dt>Lichtinval</dt><dd id="lt">ruim</dd>
+          <dt>Prijs</dt><dd id="rw">voordelig</dd>
         </dl>
         <div class="meter">
           <div class="bar"><div class="fill" id="fill" style="width:100%"></div></div>
-          <div class="cap"><span>warmteverlies door het raam</span><span id="cap">referentie</span></div>
+          <div class="cap"><span>warmteverlies door het raam</span><span id="cap">dubbel glas</span></div>
         </div>
       </div>
     </div>
-    <p class="note">Waarden van een vast raam van 906 × 1705 mm in Aluplast Ideal 7000. Hoe lager de U-waarde, hoe beter het raam isoleert. We zetten altijd een warme afstandhouder (Swisspacer Ultimate) tussen het glas. In uw offerte ziet u beide opties naast elkaar.</p>
+    <p class="note">We zetten altijd een warme afstandhouder tussen het glas. In uw offerte ziet u beide opties naast elkaar, zodat u rustig kunt kiezen.</p>
   </div>
 </section>
 
@@ -479,7 +477,7 @@ form .fsub .btn{flex:none}
     <p class="lead">Duidelijke afspraken, zonder verrassingen.</p>
     <ol class="keten">
       <li><span class="n">01</span><h3>Contact</h3><p>U belt of mailt ons met uw vraag.</p></li>
-      <li><span class="n">02</span><h3>Opmeting en offerte</h3><p>We meten op en u krijgt een heldere offerte, 14 dagen geldig.</p></li>
+      <li><span class="n">02</span><h3>Opmeting en offerte</h3><p>We meten op en u krijgt een heldere offerte op maat.</p></li>
       <li><span class="n">03</span><h3>Productie</h3><p>Na uw akkoord bestellen we de ramen en deuren op maat.</p></li>
       <li><span class="n">04</span><h3>Plaatsing</h3><p>We verwijderen de oude ramen en plaatsen en werken de nieuwe netjes af.</p></li>
     </ol>
@@ -568,10 +566,10 @@ const btn = document.querySelector('.menu-btn'), menu = document.getElementById(
 btn.addEventListener('click', () => { const o = menu.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
 menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
 
-/* glas-schakelaar: waarden uit een vast raam 906 x 1705 mm */
+/* glas-schakelaar */
 const G = {
-  2:{opb:'4 / 16 Ar / 4 · warme afstandhouder', ug:'1,0', uw:'1,1', lt:'76', rw:'33', fill:100, cap:'referentie'},
-  3:{opb:'4 / 12 Ar / 4 / 12 Ar / 4 · warme afstandhouder', ug:'0,7', uw:'0,87', lt:'74', rw:'34', fill:79, cap:'± 21 % minder'}
+  2:{opb:'2 glasbladen · edelgas · warme afstandhouder', ug:'goed', uw:'goed', lt:'ruim', rw:'voordelig', fill:100, cap:'dubbel glas'},
+  3:{opb:'3 glasbladen · edelgas · warme afstandhouder', ug:'zeer goed', uw:'beter', lt:'ruim', rw:'iets hoger', fill:75, cap:'merkbaar minder'}
 };
 document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => {
   const k = b.dataset.g, d = G[k];
