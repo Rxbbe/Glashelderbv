@@ -38,7 +38,7 @@
     "addressLocality": "Pelt",
     "addressCountry": "BE"
   },
-  "areaServed": "Pelt en omgeving"
+  "areaServed": "Pelt"
 }
 </script>
 <style>
@@ -81,6 +81,7 @@ nav .btn.primary{color:#fff}
 
 /* foto-placeholder: vervang later door <img src="..." alt="..."> */
 .ph{background:var(--ph);border:2px dashed light-dark(#b8c6d8,#34496a);border-radius:14px;display:grid;place-items:center;text-align:center;color:var(--soft);font-size:14px;font-weight:600;padding:16px;aspect-ratio:4/3}
+.todo{background:#fff3c4;color:#5c4400;border-radius:4px;padding:0 4px;font-weight:600}
 .ph svg{width:40px;height:40px;margin:0 auto 6px;opacity:.6}
 .hero .ph{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#c9d6ea;aspect-ratio:5/4}
 
@@ -197,6 +198,8 @@ footer a{color:#c9d6ea}
         <li>Snelle levering</li>
         <li>Scherpe prijzen</li>
         <li>Topkwaliteit</li>
+        <!-- INVULLEN: als gratis offerte/opmeting bevestigd is, deze regel activeren -->
+        <!-- <li>Gratis offerte</li> -->
       </ul>
     </div>
     <div class="ph" role="img" aria-label="Foto volgt">
@@ -224,7 +227,7 @@ footer a{color:#c9d6ea}
       <article class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 12l9-8 9 8M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></div>
         <h3>Isolatie</h3>
-        <p>Minder warmteverlies en een lagere energiefactuur. [Placeholder: welke isolatiewerken precies?]</p>
+        <p>Minder warmteverlies en een lagere energiefactuur. <span class="todo">[INVULLEN: welke isolatiewerken]</span></p>
       </article>
       <article class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 17h18M5 17v3M19 17v3M6 13h12"/><path d="M14.5 4.5l3 3-7 7H7.5v-3z"/></svg></div>
@@ -298,8 +301,9 @@ footer a{color:#c9d6ea}
     <div>
       <span class="kicker">Over ons</span>
       <h2>Een vakkundig team uit Pelt</h2>
-      <p>Glashelder BV is een team uit Pelt dat ramen en deuren levert en plaatst voor particulieren. We werken met kwaliteitsprofielen en -glas, leveren snel en houden onze prijzen scherp.</p>
-      <p>[Placeholder: korte tekst over het team en sinds wanneer jullie actief zijn.]</p>
+      <!-- INVULLEN: werkgebied hieronder aanpassen als het bevestigd is -->
+      <p>Glashelder BV werkt vanuit Pelt en levert en plaatst ramen en deuren in <span class="todo">[INVULLEN: werkgebied, bv. Pelt en omgeving]</span>. We werken met kwaliteitsprofielen en -glas, leveren snel en houden onze prijzen scherp.</p>
+      <p><span class="todo">[INVULLEN: korte tekst over het team, namen en sinds wanneer actief]</span></p>
       <a class="btn primary" href="#contact">Neem contact op</a>
     </div>
     <div class="ph" role="img" aria-label="Foto volgt"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Foto volgt: het team</div></div>
@@ -312,6 +316,7 @@ footer a{color:#c9d6ea}
       <span class="kicker" style="color:#7cc95e">Contact</span>
       <h2>Vraag uw offerte aan</h2>
       <p class="lead">Vertel ons kort wat u zoekt. We nemen snel contact met u op.</p>
+      <!-- INVULLEN: als gratis offerte/opmeting bevestigd is, hier vermelden -->
       <ul class="cinfo">
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><div><small>Telefoon</small><a href="tel:+32495870413">0495 87 04 13</a></div></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><small>E-mail</small><a href="mailto:bvglashelder@gmail.com">bvglashelder@gmail.com</a></div></li>
@@ -344,7 +349,7 @@ footer a{color:#c9d6ea}
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Glashelder BV · Koning Albertlaan 51 bus 1, 3910 Pelt</span>
-    <span>Ondernemingsnummer: BE 0XXX.XXX.XXX [placeholder]</span>
+    <span>Ondernemingsnummer: <span class="todo">[INVULLEN: BE 0XXX.XXX.XXX]</span></span>
   </div>
 </footer>
 
