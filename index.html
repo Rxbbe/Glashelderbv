@@ -105,6 +105,8 @@ h2 em{font-style:normal;color:var(--blue)}
 
 /* HERO */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.hero-photo{padding:clamp(20px,3vw,44px);display:flex;flex-direction:column;justify-content:center}
+.hero-photo .ph{aspect-ratio:4/3.4}
 .hero .txt{padding:clamp(40px,6vw,96px) var(--pad);display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--hair)}
 .hero .kicker{font:500 13px var(--mono);color:var(--blue);letter-spacing:.06em;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px}
 .hero .kicker::before{content:"";width:28px;height:1px;background:var(--blue)}
@@ -312,61 +314,9 @@ form .fsub .btn{flex:none}
     </ul>
   </div>
 
-  <figure class="drawing" style="margin:0">
-    <svg class="draw" viewBox="0 0 620 580" role="img" aria-label="Technische tekening van een tuindeur met zijlicht">
-      <!-- maatlijn boven -->
-      <path class="dim" pathLength="1" d="M60 26H542M60 16V40M542 16V40M54 32l12-12M536 32l12-12"/>
-      <text class="dimt" x="301" y="16" text-anchor="middle">breedte op maat</text>
-      <!-- maatlijn rechts -->
-      <path class="dim" pathLength="1" d="M580 50V492M570 50H594M570 492H594M574 56l12-12M574 498l12-12"/>
-      <text class="dimt" x="600" y="275" text-anchor="middle" transform="rotate(90 600 275)">hoogte op maat</text>
-      <!-- maatketen onder -->
-      <path class="dim" pathLength="1" d="M60 524H542M60 512V536M450 512V536M542 512V536M54 530l12-12M444 530l12-12M536 530l12-12"/>
-      <text class="dimt" x="255" y="550" text-anchor="middle">deur</text>
-      <text class="dimt" x="496" y="550" text-anchor="middle">zijlicht</text>
-      <!-- maatketen links: paneel -->
-      <path class="dim" pathLength="1" d="M28 372V492M18 372H40M18 492H40M22 378l12-12M22 498l12-12"/>
-
-      <!-- buitenkader -->
-      <rect class="ln" pathLength="1" x="60" y="50" width="482" height="442"/>
-      <rect class="ln thin" pathLength="1" x="73" y="63" width="456" height="416"/>
-      <!-- stijl tussen deur en zijlicht -->
-      <path class="ln" pathLength="1" d="M446 63V479M454 63V479"/>
-
-      <!-- vleugel 1.02 -->
-      <g class="sash">
-        <rect class="gl" x="87" y="77" width="150" height="281"/>
-        <rect class="pv" x="87" y="372" width="150" height="93"/>
-        <rect class="ln" pathLength="1" x="77" y="67" width="170" height="408"/>
-        <rect class="ln thin" pathLength="1" x="87" y="77" width="150" height="388"/>
-        <path class="ln thin" pathLength="1" d="M87 358H237M87 372H237"/>
-        <path class="open" pathLength="1" d="M87 77L237 271L87 465"/>
-        <text class="lbl" x="162" y="218" text-anchor="middle">draai</text>
-        <text class="lbl" x="162" y="424" text-anchor="middle">paneel</text>
-      </g>
-      <!-- vleugel 1.04 -->
-      <g class="sash">
-        <rect class="gl" x="265" y="77" width="150" height="281"/>
-        <rect class="pv" x="265" y="372" width="150" height="93"/>
-        <rect class="ln" pathLength="1" x="255" y="67" width="170" height="408"/>
-        <rect class="ln thin" pathLength="1" x="265" y="77" width="150" height="388"/>
-        <path class="ln thin" pathLength="1" d="M265 358H415M265 372H415"/>
-        <path class="open" pathLength="1" d="M415 77L265 271L415 465"/>
-        <text class="lbl" x="340" y="218" text-anchor="middle">draai</text>
-        <text class="lbl" x="340" y="424" text-anchor="middle">paneel</text>
-        <!-- greep -->
-        <path class="ln" pathLength="1" d="M252 262V296"/>
-      </g>
-      <!-- zijlicht 2.01 vast -->
-      <g class="sash">
-        <rect class="gl" x="462" y="71" width="59" height="400"/>
-        <rect class="ln thin" pathLength="1" x="462" y="71" width="59" height="400"/>
-        <text class="lbl" x="491" y="250" text-anchor="middle">vast</text>
-              </g>
-      <!-- maaiveld -->
-      <path class="ln thin" pathLength="1" d="M20 492H600"/>
-    </svg>
-    <figcaption><span><b>Tuindeur</b> met zijlicht</span><span>getekend op maat · binnenzicht</span></figcaption>
+  <figure class="hero-photo" style="margin:0">
+    <div class="ph" role="img" aria-label="Foto volgt: het bedrijf"><span>Foto volgt: het bedrijf</span></div>
+    <figcaption class="ph-cap"><span>Glashelder BV · Pelt</span><span class="todo">[INVULLEN: foto van het bedrijf]</span></figcaption>
   </figure>
 </section>
 
@@ -382,28 +332,24 @@ form .fsub .btn{flex:none}
         <svg viewBox="0 0 70 120" aria-hidden="true"><rect class="gl" x="8" y="8" width="54" height="104"/><rect class="ln" x="2" y="2" width="66" height="116"/><rect class="ln thin" x="8" y="8" width="54" height="104"/><path class="open" d="M8 8L62 60L8 112"/></svg>
         <h3>Kunststof ramen</h3>
         <p>Sterke kunststof profielen, in wit of met houtstructuur, met dubbel of driedubbel glas.</p>
-        <div class="spec">wit · houtstructuur · op maat</div>
       </article>
       <article class="el">
         <div class="code"><b>E-02</b><span>deur</span></div>
         <svg viewBox="0 0 70 120" aria-hidden="true"><rect class="gl" x="14" y="12" width="42" height="56"/><rect class="pv" x="14" y="76" width="42" height="34"/><rect class="ln" x="2" y="2" width="66" height="116"/><rect class="ln thin" x="8" y="6" width="54" height="108"/><path class="ln thin" d="M14 12h42v56H14zM14 76h42v34H14z"/><path class="ln" d="M59 54v14"/></svg>
         <h3>Deuren en tuindeuren</h3>
         <p>Voor-, achter- en tuindeuren met veilig meerpuntsslot, sterke scharnieren en een aluminium dorpel.</p>
-        <div class="spec">Meerpuntsslot · alu dorpel</div>
       </article>
       <article class="el">
         <div class="code"><b>E-03</b><span>doorsnede</span></div>
         <svg viewBox="0 0 70 120" aria-hidden="true"><defs><pattern id="iso" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M0 4q2.5-4 5 0t5 0" fill="none" stroke="#4a9a2e" stroke-width=".9"/></pattern><pattern id="brick" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#0f1e33" stroke-width=".6"/></pattern></defs><rect x="4" y="2" width="16" height="116" fill="url(#brick)"/><rect x="22" y="2" width="22" height="116" fill="url(#iso)"/><rect x="46" y="2" width="20" height="116" fill="url(#brick)"/><path class="ln" d="M4 2v116M20 2v116M22 2v116M44 2v116M46 2v116M66 2v116"/></svg>
         <h3>Isolatie</h3>
         <p>Minder warmteverlies en een lagere energiefactuur. <span class="todo">[INVULLEN: welke isolatiewerken]</span></p>
-        <div class="spec">spouw · dak · <span class="todo">[INVULLEN]</span></div>
       </article>
       <article class="el">
         <div class="code"><b>E-04</b><span>vensterbank</span></div>
         <svg viewBox="0 0 70 120" aria-hidden="true"><rect class="gl" x="26" y="2" width="8" height="66"/><path class="ln" d="M22 2v74h16V2M2 76h66v8H2zM2 84v4M68 84v4"/><path class="ln thin" d="M38 76l14 0M22 90l-18 26M38 90l18 26" /></svg>
         <h3>Afwerking en extra's</h3>
         <p>Vensterbanken in kunststof, hout, mdf of natuursteen, waterslagen en horren op maat.</p>
-        <div class="spec">kunststof · hout · mdf · natuursteen</div>
       </article>
     </div>
   </div>
