@@ -63,7 +63,6 @@ img{max-width:100%;display:block}
 h1,h2,h3{margin:0;text-wrap:balance}
 p{text-wrap:pretty}
 .mono{font-family:var(--mono);letter-spacing:.02em}
-.todo{background:#fff1b8;color:#5c4400;padding:0 4px;font-weight:600;font-family:var(--mono);font-size:.85em}
 
 /* het tekenblad */
 .sheet{background:var(--sheet);
@@ -106,7 +105,7 @@ h2 em{font-style:normal;color:var(--blue)}
 /* HERO */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
 .hero-photo{padding:clamp(20px,3vw,44px);display:flex;flex-direction:column;justify-content:center}
-.hero-photo .ph{aspect-ratio:4/3.4}
+.hero-photo img{width:100%;height:auto;aspect-ratio:4/3.4;object-fit:cover;border:1px solid var(--ink)}
 .hero .txt{padding:clamp(40px,6vw,96px) var(--pad);display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--hair)}
 .hero .kicker{font:500 13px var(--mono);color:var(--blue);letter-spacing:.06em;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px}
 .hero .kicker::before{content:"";width:28px;height:1px;background:var(--blue)}
@@ -145,9 +144,8 @@ h1 .mm{display:block;color:var(--blue)}
 .sash:hover .gl{fill:var(--glass2)}
 
 /* DIENSTEN: als staat van elementen */
-.staat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:44px}
-.el{border-right:1px solid var(--hair);padding:22px 22px 26px;display:flex;flex-direction:column;background:var(--sheet);transition:background .25s}
-.el:last-child{border-right:0}
+.staat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:44px}
+.el{border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:22px 22px 26px;display:flex;flex-direction:column;background:var(--sheet);transition:background .25s}
 .el:hover{background:#fff}
 .el .code{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--mute);margin-bottom:18px}
 .el .code b{color:var(--ink)}
@@ -201,6 +199,30 @@ h1 .mm{display:block;color:var(--blue)}
 .ph span{position:relative;z-index:1;background:#fff;padding:4px 10px}
 .ph-cap{font:500 12px var(--mono);color:var(--mute);margin-top:8px;display:flex;justify-content:space-between}
 
+/* projecten-carrousel */
+.car{position:relative;border:1px solid var(--ink);background:#fff}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.car .nav{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;border:0;cursor:pointer;font:600 20px var(--mono);opacity:0;transition:opacity .2s,background .2s,transform .2s}
+.car .prev{left:0;transform:translateX(-6px)}.car .next{right:0;transform:translateX(6px)}
+.car:hover .nav,.car:focus-within .nav{opacity:1;transform:none}
+.car .nav:hover{background:var(--blue)}
+@media(hover:none){.car .nav{opacity:.85;transform:none}}
+.car .count{position:absolute;left:0;bottom:0;background:#fff;border-top:1px solid var(--ink);border-right:1px solid var(--ink);padding:4px 10px;font:500 12px var(--mono)}
+.ph-cap b{color:var(--ink);font-weight:600}
+.over-img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--ink)}
+
+/* PREMIES */
+.premies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ink);background:#fff;margin-top:44px}
+.premie{padding:26px 28px 28px;display:flex;flex-direction:column}
+.premie + .premie{border-left:1px solid var(--ink)}
+.premie .land{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
+.premie .land b{background:var(--ink);color:#fff;padding:2px 8px;font-weight:600}
+.premie h3{font-size:clamp(22px,2.4vw,30px);font-weight:800;text-transform:uppercase;line-height:1.05;margin-bottom:12px}
+.premie p{margin:0 0 24px;color:var(--ink2);max-width:34em}
+.premie .btn{margin-top:auto;align-self:flex-start}
+
 /* OVER ONS */
 .over{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .over p{font-size:17px;color:var(--ink2);margin:18px 0 0;max-width:34em}
@@ -244,8 +266,7 @@ form .fsub .btn{flex:none}
 /* responsief */
 @media(max-width:1080px){
   .top nav a span{display:none}.top nav a{padding:0 14px}
-  .staat{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .el:nth-child(2){border-right:0}.el:nth-child(-n+2){border-bottom:1px solid var(--hair)}}
+  .staat{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){
   .top{grid-template-columns:auto 1fr auto}
   .top nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--sheet);border-bottom:1px solid var(--ink)}
@@ -264,11 +285,12 @@ form .fsub .btn{flex:none}
   .keten .n{height:auto}
   .reals{grid-template-columns:minmax(0,1fr)}
   .over,.contact{grid-template-columns:minmax(0,1fr)}
+  .premies{grid-template-columns:minmax(0,1fr)}.premie + .premie{border-left:0;border-top:1px solid var(--ink)}
   .titelblok{grid-template-columns:1fr 1fr}
   .titelblok > div{border-bottom:1px solid var(--hair)}}
 @media(max-width:560px){
   .top .logo img{height:44px}
-  .staat{grid-template-columns:minmax(0,1fr)}.el{border-right:0;border-bottom:1px solid var(--hair)}
+  .staat{grid-template-columns:minmax(0,1fr)}
   .frow{grid-template-columns:minmax(0,1fr)}.frow label:first-child{border-right:0}
   .titelblok{grid-template-columns:minmax(0,1fr)}
   .switch button{flex-direction:column;gap:2px}
@@ -288,8 +310,9 @@ form .fsub .btn{flex:none}
     <a href="#glas"><span>02</span>Glas</a>
     <a href="#werkwijze"><span>03</span>Werkwijze</a>
     <a href="#realisaties"><span>04</span>Realisaties</a>
-    <a href="#over-ons"><span>05</span>Over ons</a>
-    <a href="#contact"><span>06</span>Offerte</a>
+    <a href="#premies"><span>05</span>Premies</a>
+    <a href="#over-ons"><span>06</span>Over ons</a>
+    <a href="#contact"><span>07</span>Offerte</a>
   </nav>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
   <a class="call" href="tel:+32495870413">0495 87 04 13</a>
@@ -315,8 +338,8 @@ form .fsub .btn{flex:none}
   </div>
 
   <figure class="hero-photo" style="margin:0">
-    <div class="ph" role="img" aria-label="Foto volgt: het bedrijf"><span>Foto volgt: het bedrijf</span></div>
-    <figcaption class="ph-cap"><span>Glashelder BV · Pelt</span><span class="todo">[INVULLEN: foto van het bedrijf]</span></figcaption>
+    <img src="img/pelt2.jpg" alt="Nieuwe antraciet ramen met roedes, geplaatst door Glashelder BV in Pelt" width="1400" height="933">
+    <figcaption class="ph-cap"><span><b>Realisatie</b> · Pelt</span><span>ramen</span></figcaption>
   </figure>
 </section>
 
@@ -336,20 +359,26 @@ form .fsub .btn{flex:none}
       <article class="el">
         <div class="code"><b>E-02</b><span>deur</span></div>
         <svg viewBox="0 0 70 120" aria-hidden="true"><rect class="gl" x="14" y="12" width="42" height="56"/><rect class="pv" x="14" y="76" width="42" height="34"/><rect class="ln" x="2" y="2" width="66" height="116"/><rect class="ln thin" x="8" y="6" width="54" height="108"/><path class="ln thin" d="M14 12h42v56H14zM14 76h42v34H14z"/><path class="ln" d="M59 54v14"/></svg>
-        <h3>Deuren en tuindeuren</h3>
-        <p>Voor-, achter- en tuindeuren met veilig meerpuntsslot, sterke scharnieren en een aluminium dorpel.</p>
+        <h3>Deuren en schuifdeuren</h3>
+        <p>Voor-, achter-, tuin- en schuifdeuren met veilig meerpuntsslot, sterke scharnieren en een aluminium dorpel.</p>
       </article>
       <article class="el">
         <div class="code"><b>E-03</b><span>doorsnede</span></div>
         <svg viewBox="0 0 70 120" aria-hidden="true"><defs><pattern id="iso" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M0 4q2.5-4 5 0t5 0" fill="none" stroke="#4a9a2e" stroke-width=".9"/></pattern><pattern id="brick" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#0f1e33" stroke-width=".6"/></pattern></defs><rect x="4" y="2" width="16" height="116" fill="url(#brick)"/><rect x="22" y="2" width="22" height="116" fill="url(#iso)"/><rect x="46" y="2" width="20" height="116" fill="url(#brick)"/><path class="ln" d="M4 2v116M20 2v116M22 2v116M44 2v116M46 2v116M66 2v116"/></svg>
         <h3>Isolatie</h3>
-        <p>Minder warmteverlies en een lagere energiefactuur. <span class="todo">[INVULLEN: welke isolatiewerken]</span></p>
+        <p>Minder warmteverlies en een lagere energiefactuur.</p>
       </article>
       <article class="el">
         <div class="code"><b>E-04</b><span>vensterbank</span></div>
         <svg viewBox="0 0 70 120" aria-hidden="true"><rect class="gl" x="26" y="2" width="8" height="66"/><path class="ln" d="M22 2v74h16V2M2 76h66v8H2zM2 84v4M68 84v4"/><path class="ln thin" d="M38 76l14 0M22 90l-18 26M38 90l18 26" /></svg>
         <h3>Afwerking en extra's</h3>
         <p>Vensterbanken in kunststof, hout, mdf of natuursteen, waterslagen en horren op maat.</p>
+      </article>
+      <article class="el">
+        <div class="code"><b>E-05</b><span>renovatie</span></div>
+        <svg viewBox="0 0 70 120" aria-hidden="true"><defs><pattern id="brick2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#0f1e33" stroke-width=".6"/></pattern></defs><path d="M2 2h66v116H2z M18 34v60h34V34z" fill="url(#brick2)" fill-rule="evenodd"/><rect class="gl" x="22" y="38" width="26" height="52"/><path class="ln" d="M2 2h66v116H2zM18 34h34v60H18z"/><path class="ln" d="M12 28h46v6H12z" fill="#fbfbf8"/><path class="ln thin" d="M22 38h26v52H22z"/></svg>
+        <h3>Kleine renovaties</h3>
+        <p>Ook voor kleinere verbouwingen en herstellingen in en rond uw woning kunt u bij ons terecht.</p>
       </article>
     </div>
   </div>
@@ -432,35 +461,82 @@ form .fsub .btn{flex:none}
 
 <!-- REALISATIES -->
 <section id="realisaties">
-  <div class="pos"><b>POS. 04</b><span>Realisaties</span><i>foto's volgen</i></div>
+  <div class="pos"><b>POS. 04</b><span>Realisaties</span><i>3 projecten</i></div>
   <div class="in rv">
     <h2>Recent <em>werk</em></h2>
-    <p class="lead">Binnenkort ziet u hier foto's van onze projecten.</p>
+    <p class="lead">Een greep uit onze recente projecten in Eindhoven, Hamont en Pelt. Ga met de pijltjes door de foto's.</p>
     <div class="reals">
-      <figure style="margin:0"><div class="ph" role="img" aria-label="Foto volgt"><span>Foto volgt</span></div><figcaption class="ph-cap"><span>Project 1</span><span class="todo">[INVULLEN: gemeente]</span></figcaption></figure>
-      <figure style="margin:0"><div class="ph" role="img" aria-label="Foto volgt"><span>Foto volgt</span></div><figcaption class="ph-cap"><span>Project 2</span><span class="todo">[INVULLEN: gemeente]</span></figcaption></figure>
-      <figure style="margin:0"><div class="ph" role="img" aria-label="Foto volgt"><span>Foto volgt</span></div><figcaption class="ph-cap"><span>Project 3</span><span class="todo">[INVULLEN: gemeente]</span></figcaption></figure>
+      <figure style="margin:0">
+        <div class="car">
+          <div class="track" tabindex="0" aria-label="Foto's van het project in Eindhoven"><img src="img/eindhoven1.jpg" alt="Project in Eindhoven: ramen, foto 1" loading="lazy"><img src="img/eindhoven4.jpg" alt="Project in Eindhoven: ramen, foto 2" loading="lazy"><img src="img/eindhoven2.jpg" alt="Project in Eindhoven: ramen, foto 3" loading="lazy"><img src="img/eindhoven3.jpg" alt="Project in Eindhoven: ramen, foto 4" loading="lazy"><img src="img/eindhoven5.jpg" alt="Project in Eindhoven: ramen, foto 5" loading="lazy"></div>
+          <button class="nav prev" type="button" aria-label="Vorige foto">←</button>
+          <button class="nav next" type="button" aria-label="Volgende foto">→</button>
+          <span class="count">1 / 5</span>
+        </div>
+        <figcaption class="ph-cap"><span><b>Eindhoven</b> · Ramen</span><span>5 foto's</span></figcaption>
+      </figure>
+      <figure style="margin:0">
+        <div class="car">
+          <div class="track" tabindex="0" aria-label="Foto's van het project in Hamont"><img src="img/hamont1.jpg" alt="Project in Hamont: ramen en voordeur, foto 1" loading="lazy"><img src="img/hamont2.jpg" alt="Project in Hamont: ramen en voordeur, foto 2" loading="lazy"><img src="img/hamont5.jpg" alt="Project in Hamont: ramen en voordeur, foto 3" loading="lazy"><img src="img/hamont4.jpg" alt="Project in Hamont: ramen en voordeur, foto 4" loading="lazy"><img src="img/hamont3.jpg" alt="Project in Hamont: ramen en voordeur, foto 5" loading="lazy"></div>
+          <button class="nav prev" type="button" aria-label="Vorige foto">←</button>
+          <button class="nav next" type="button" aria-label="Volgende foto">→</button>
+          <span class="count">1 / 5</span>
+        </div>
+        <figcaption class="ph-cap"><span><b>Hamont</b> · Ramen en voordeur</span><span>5 foto's</span></figcaption>
+      </figure>
+      <figure style="margin:0">
+        <div class="car">
+          <div class="track" tabindex="0" aria-label="Foto's van het project in Pelt"><img src="img/pelt1.jpg" alt="Project in Pelt: ramen en voordeur, foto 1" loading="lazy"><img src="img/pelt2.jpg" alt="Project in Pelt: ramen en voordeur, foto 2" loading="lazy"><img src="img/pelt5.jpg" alt="Project in Pelt: ramen en voordeur, foto 3" loading="lazy"><img src="img/pelt3.jpg" alt="Project in Pelt: ramen en voordeur, foto 4" loading="lazy"><img src="img/pelt4.jpg" alt="Project in Pelt: ramen en voordeur, foto 5" loading="lazy"><img src="img/pelt6.jpg" alt="Project in Pelt: ramen en voordeur, foto 6" loading="lazy"></div>
+          <button class="nav prev" type="button" aria-label="Vorige foto">←</button>
+          <button class="nav next" type="button" aria-label="Volgende foto">→</button>
+          <span class="count">1 / 6</span>
+        </div>
+        <figcaption class="ph-cap"><span><b>Pelt</b> · Ramen en voordeur</span><span>6 foto's</span></figcaption>
+      </figure>
     </div>
+  </div>
+</section>
+
+<!-- PREMIES -->
+<section id="premies">
+  <div class="pos"><b>POS. 05</b><span>Premies</span><i>België · Nederland</i></div>
+  <div class="in rv">
+    <h2>Premies en <em>steun</em></h2>
+    <p class="lead">Nieuwe ramen en isolatie verlagen uw energiefactuur. In België en Nederland kunt u daarvoor financiële steun aanvragen. Kijk op de officiële websites of u in aanmerking komt.</p>
+    <div class="premies">
+      <article class="premie">
+        <div class="land"><b>BE</b><span>Vlaamse overheid</span></div>
+        <h3>Mijn VerbouwLening</h3>
+        <p>Een lening van de Vlaamse overheid om uw woning te renoveren en energiezuiniger te maken, bijvoorbeeld met isolatie. De rente hangt af van uw inkomen.</p>
+        <a class="btn line" href="https://www.vlaanderen.be/bouwen-wonen-en-energie/lenen-voor-een-woning/mijn-verbouwlening" target="_blank" rel="noopener">Naar vlaanderen.be <span class="arr">↗</span></a>
+      </article>
+      <article class="premie">
+        <div class="land"><b>NL</b><span>RVO</span></div>
+        <h3>ISDE-subsidie</h3>
+        <p>De Investeringssubsidie duurzame energie en energiebesparing. Woningeigenaren kunnen subsidie krijgen voor onder meer isolatie en hoogrendementsglas.</p>
+        <a class="btn line" href="https://www.rvo.nl/subsidies-financiering/isde" target="_blank" rel="noopener">Naar rvo.nl <span class="arr">↗</span></a>
+      </article>
+    </div>
+    <p class="note">Voorwaarden en bedragen veranderen geregeld. Twijfelt u? Vraag het ons gerust bij uw offerte.</p>
   </div>
 </section>
 
 <!-- OVER ONS -->
 <section id="over-ons">
-  <div class="pos"><b>POS. 05</b><span>Over ons</span><i>Pelt</i></div>
+  <div class="pos"><b>POS. 06</b><span>Over ons</span><i>Pelt</i></div>
   <div class="in rv over">
     <div>
       <h2>Een vakkundig team <em>uit Pelt</em></h2>
-      <p>Glashelder BV werkt vanuit Pelt en levert en plaatst ramen en deuren in <span class="todo">[INVULLEN: werkgebied, bv. Pelt en omgeving]</span>. We werken met kwaliteitsprofielen en -glas, leveren snel en houden onze prijzen scherp.</p>
-      <p><span class="todo">[INVULLEN: korte tekst over het team, namen en sinds wanneer actief]</span></p>
+      <p>Glashelder BV werkt vanuit Pelt en levert en plaatst ramen en deuren. We werken met kwaliteitsprofielen en -glas, leveren snel en houden onze prijzen scherp.</p>
       <p style="margin-top:28px"><a class="btn line" href="#contact">Neem contact op <span class="arr">→</span></a></p>
     </div>
-    <div class="ph" role="img" aria-label="Foto volgt"><span>Foto volgt: het team</span></div>
+    <img class="over-img" src="img/hamont5.jpg" alt="Nieuwe voordeur met zijlicht in houtlook, geplaatst door Glashelder BV in Hamont" loading="lazy">
   </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="pos"><b>POS. 06</b><span>Offerte</span><i>vrijblijvend</i></div>
+  <div class="pos"><b>POS. 07</b><span>Offerte</span><i>vrijblijvend</i></div>
   <div class="in rv contact">
     <div>
       <h2>Vraag uw <em>offerte</em> aan</h2>
@@ -483,7 +559,7 @@ form .fsub .btn{flex:none}
       </div>
       <label>Waarvoor?
         <select name="onderwerp">
-          <option>Ramen</option><option>Deuren of tuindeur</option><option>Isolatie</option><option>Iets anders</option>
+          <option>Ramen</option><option>Deuren, tuin- of schuifdeur</option><option>Isolatie</option><option>Kleine renovatie</option><option>Iets anders</option>
         </select>
       </label>
       <label>Uw vraag<textarea name="bericht" placeholder="Bv. 5 ramen en een tuindeur vervangen, driedubbel glas"></textarea></label>
@@ -501,7 +577,7 @@ form .fsub .btn{flex:none}
   <div class="tl"><img src="logo-trim.jpg" alt="Glashelder BV" loading="lazy"></div>
   <div><small>Firma</small>Glashelder BV<br>Koning Albertlaan 51 bus 1, 3910 Pelt</div>
   <div><small>Contact</small><a href="tel:+32495870413">0495 87 04 13</a><br><a href="mailto:bvglashelder@gmail.com">bvglashelder@gmail.com</a></div>
-  <div><small>Ondernemingsnr. · blad</small><span class="todo">[INVULLEN: BE 0XXX.XXX.XXX]</span><br><span class="mono" style="font-size:12px">© <span id="yr">2026</span> · blad 1/1</span></div>
+  <div><small>BTW · blad</small>BE1044319915<br><span class="mono" style="font-size:12px">© <span id="yr">2026</span> · blad 1/1</span></div>
 </footer>
 
 </div>
@@ -524,6 +600,17 @@ document.querySelectorAll('.switch button').forEach(b => b.addEventListener('cli
   for (const id of ['opb','ug','uw','lt','rw','cap']) document.getElementById(id).textContent = d[id];
   document.getElementById('fill').style.width = d.fill + '%';
 }));
+
+/* projecten-carrousel: pijltjes bij hover, swipen op mobiel */
+document.querySelectorAll('.car').forEach(c => {
+  const t = c.querySelector('.track'), n = t.children.length, cnt = c.querySelector('.count');
+  const cur = () => Math.round(t.scrollLeft / t.clientWidth);
+  const go = i => t.scrollTo({left: ((i + n) % n) * t.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  c.querySelector('.prev').addEventListener('click', () => go(cur() - 1));
+  c.querySelector('.next').addEventListener('click', () => go(cur() + 1));
+  t.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } });
+  t.addEventListener('scroll', () => { cnt.textContent = (cur() + 1) + ' / ' + n; }, {passive:true});
+});
 
 /* rustige onthulling bij scrollen */
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold:.12}) : null;
